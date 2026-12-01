@@ -1,3 +1,4 @@
-export default function Book() {
-  return null;
+export default async function Book({ params }) {
+  const { id } = await params;
+  return <h1>Book {id}</h1>;
 }

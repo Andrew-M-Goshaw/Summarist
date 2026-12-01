@@ -1,3 +1,7 @@
+import PageLayout from "../PageLayout";
+
 export default function Library() {
-  return null;
+  return <PageLayout>
+    Library page
+  </PageLayout>;
 }
