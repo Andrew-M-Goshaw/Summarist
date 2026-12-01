@@ -1,4 +1,4 @@
-export default function PageLayout({children: any}) {
+export default function PageLayout({children}) {
   return     <main>
       <section id="__next">
         {/* Wrapper Class that wraps everything together */}
