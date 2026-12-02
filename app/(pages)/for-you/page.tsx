@@ -1,5 +1,6 @@
 // import Image from "next/image";
 import PageLayout from "../PageLayout";
+import Link from "next/link";
 export const instant = false;
 
 async function getRecommendedBooks() {
@@ -89,7 +90,7 @@ export default async function ForYou() {
           {/* For you recommended books class */}
           <div className="flex overflow-x-auto gap-[16px] mb-[32px] scroll-snap">
             {item.map((item) => (
-              <article key={item.id}>
+              <Link key={item.id} href={`/book/${item.id}`}>
                 <div className="relative scroll-snap-start py-[32px] px-[12px] no-underline rounded-[4px] max-w-[200px] w-full shrink-0">
                   <audio></audio>
                   {/* Book image wrapper */}
@@ -149,7 +150,7 @@ export default async function ForYou() {
                     <div className="">4.4</div>
                   </div>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
@@ -165,7 +166,7 @@ export default async function ForYou() {
           {/* For you recommended books class */}
           <div className="flex overflow-x-auto gap-[16px] mb-[32px] scroll-snap">
             {suggestedBooks.map((item) => (
-              <article key={item.id}>
+              <Link key={item.id} href={`/book/${item.id}`}>
                 {/* This is probably going to be dynamic API Info */}
                 <div className="relative scroll-snap-start py-[32px] px-[12px] no-underline rounded-[4px] max-w-[200px] w-full">
                   <audio></audio>
@@ -226,7 +227,7 @@ export default async function ForYou() {
                     <div className="">4.4</div>
                   </div>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>

@@ -16,7 +16,7 @@ export default async function Book({ params }) {
   return (
     <PageLayout>
       <div className="mx-auto max-w-[1200px] px-6">
-        <audio src="https://firebasestorage.googleapis.com/v0/b/summaristt.appspot.com/o/books%2Faudios%2Fhow-to-win-friends-and-influence-people.mp3?alt=media&amp;token=60872755-13fc-43f4-8b75-bae3fcd73991"></audio>
+        <audio src={book.audioLink} controls></audio>
         {/* container */}
         <div className="w-full py-10">
           {/* inner wrapper */}
@@ -232,8 +232,8 @@ export default async function Book({ params }) {
               <figure className="h-[300px] w-[300px] min-w-[300px]">
                 <img
                   className="w-full h-full block"
-                  src="/placeholder-image.jpg"
-                  alt="How to Win Friends and Influence People"
+                  src={book.imageLink}
+                  alt={book.title}
                   className="h-full w-full object-cover"
                 />
               </figure>
