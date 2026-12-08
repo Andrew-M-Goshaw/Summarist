@@ -11,9 +11,7 @@ import logo from "../public/logo.png";
 import landing from "../public/landing.png";
 
 export default function Home() {
-  
   const [loginModalOpen, setLoginModalOpen] = useState(false);
-
 
   return (
     <main>
@@ -28,7 +26,10 @@ export default function Home() {
             />
           </figure>
           <ul className="flex gap-6">
-            <li onClick={() => setLoginModalOpen(true)} className="cursor-pointer text-[#2bd97c] transition-colors duration-100 hover:text-[#2bd97c]">
+            <li
+              onClick={() => setLoginModalOpen(true)}
+              className="cursor-pointer text-[#2bd97c] transition-colors duration-100 hover:text-[#2bd97c]"
+            >
               Login
             </li>
             <li className="hidden md:flex cursor-not-allowed text-[#032b41] transition-colors duration-100">
@@ -58,7 +59,10 @@ export default function Home() {
                   time to read, <br className="hidden md:flex" /> and even
                   people who don&apos;t like to read.
                 </div>
-                <button onClick={() => setLoginModalOpen(true)} className="bg-[#2bd97c] text-[#032b41] w-full h-10 rounded-md text-base transition-colors duration-200 flex items-center justify-center max-w-[300px] min-w-[180px]">
+                <button
+                  onClick={() => setLoginModalOpen(true)}
+                  className="bg-[#2bd97c] text-[#032b41] w-full h-10 rounded-md text-base transition-colors duration-200 flex items-center justify-center max-w-[300px] min-w-[180px]"
+                >
                   Login
                 </button>
               </div>
@@ -471,6 +475,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      {loginModalOpen && <Modal onClose={() => setLoginModalOpen(false)} />}
     </main>
   );
 }

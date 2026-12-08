@@ -6,7 +6,11 @@ import { auth } from "../firebase/init";
 import { useRouter } from "next/navigation";
 import PageLayout from "../(pages)/PageLayout";
 
-export default function Modal() {
+type ModalProps = {
+  onClose: () => void;
+};
+
+export default function Modal({onClose}: ModalProps) {
   const router = useRouter();
 
   async function handleLogin(e: FormEvent<HTMLFormElement>) {
@@ -122,11 +126,11 @@ export default function Modal() {
           Don&apos;t have an account?
         </button>
         {/* Modal close button */}
-        <button className="auth__close--btn absolute right-3 top-3 flex cursor-pointer transition-opacity duration-200">
+        <button className="auth__close--btn absolute right-3 top-3 flex cursor-pointer transition-opacity duration-200" onClick={onClose} type="button">
           <svg
             className="w-7 h-7"
             stroke="currentColor"
-            fill="none"
+            fill="currentColor"
             strokeWidth="0"
             viewBox="0 0 24 24"
             height="1em"
