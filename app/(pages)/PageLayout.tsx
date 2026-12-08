@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 export default function PageLayout({ children }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -98,7 +99,10 @@ export default function PageLayout({ children }) {
               <div className="flex-1 mt-10 flex flex-col justify-between">
                 {/* the Home link wrapper inside the sidebar */}
                 <div>
-                  <div className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-pointer">
+                  <Link
+                    href="/for-you"
+                    className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-pointer"
+                  >
                     {/* color changes when active */}
                     <div className="bg-[#2bd97c]"></div>
                     {/* icon wrapper */}
@@ -117,9 +121,12 @@ export default function PageLayout({ children }) {
                       </svg>
                     </div>
                     <div className="">For you</div>
-                  </div>
+                  </Link>
                   {/* the My Library link wrapper inside the sidebar */}
-                  <div className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-pointer">
+                  <Link
+                    href="/library"
+                    className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-pointer"
+                  >
                     {/* color changes when active */}
                     <div className="bg-[#2bd97c]"></div>
                     {/* icon wrapper */}
@@ -138,9 +145,9 @@ export default function PageLayout({ children }) {
                       </svg>
                     </div>
                     <div className="">My Library</div>
-                  </div>
+                  </Link>
                   {/* the Highlights link wrapper inside the sidebar */}
-                  <div className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-pointer">
+                  <div className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-not-allowed">
                     {/* color changes when active */}
                     <div className="bg-[#2bd97c]"></div>
                     {/* icon wrapper */}
@@ -161,7 +168,7 @@ export default function PageLayout({ children }) {
                     <div className="">Highlights</div>
                   </div>
                   {/* the Search link wrapper inside the sidebar */}
-                  <div className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-pointer">
+                  <div className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-not-allowed">
                     {/* color changes when active */}
                     <div className="bg-[#2bd97c]"></div>
                     {/* icon wrapper */}
@@ -186,7 +193,10 @@ export default function PageLayout({ children }) {
                 {/* sidebar bottom - empty div */}
                 <div className="">
                   {/* sidebar Settings link wrapper */}
-                  <div className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-pointer">
+                  <Link
+                    href="/settings"
+                    className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-pointer"
+                  >
                     {/* sidebar link line? */}
                     <div className="w-[5px] h-full bg-transparent mr-4"></div>
                     {/* icon wrapper */}
@@ -208,9 +218,9 @@ export default function PageLayout({ children }) {
                       </svg>
                     </div>
                     <div className="">Settings</div>
-                  </div>
+                  </Link>
                   {/* sidebar Help & Support link wrapper */}
-                  <div className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-pointer">
+                  <div className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-not-allowed">
                     {/* sidebar link line? */}
                     <div className="w-[5px] h-full bg-transparent mr-4"></div>
                     {/* icon wrapper */}
@@ -236,7 +246,10 @@ export default function PageLayout({ children }) {
                     <div className="">Help & Support</div>
                   </div>
                   {/* sidebar Logout link wrapper */}
-                  <div className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-pointer">
+                  <Link
+                    href="/login"
+                    className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-pointer"
+                  >
                     {/* sidebar link line? */}
                     <div className="w-[5px] h-full bg-transparent mr-4"></div>
                     {/* icon wrapper */}
@@ -256,7 +269,7 @@ export default function PageLayout({ children }) {
                       </svg>
                     </div>
                     <div className="">Logout</div>
-                  </div>
+                  </Link>
                 </div>
               </div>
             </div>

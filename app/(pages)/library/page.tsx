@@ -1,6 +1,35 @@
+// import Image from "next/image";
 import PageLayout from "../PageLayout";
+import Link from "next/link";
+export const instant = false;
 
-export default function Library() {
+async function getRecommendedBooks() {
+  const response = await fetch(
+    "https://us-central1-summaristt.cloudfunctions.net/getBooks?status=recommended",
+  );
+
+  if (!response.ok) {
+    throw new Error("Could not load the recommended books");
+  }
+
+  return response.json();
+  console.log(response)
+}
+
+async function getSuggestedBooks() {
+  const response = await fetch(
+    "https://us-central1-summaristt.cloudfunctions.net/getBooks?status=suggested",
+  );
+  if (!response.ok) {
+    throw new Error("Could not load the suggested books");
+  }
+  return response.json();
+}
+export default async function Library() {
+   const item = await getRecommendedBooks();
+  const suggestedBooks = await getSuggestedBooks();
+  
+  
   return (
     <PageLayout>
       {/* // row */}
@@ -21,7 +50,7 @@ export default function Library() {
               <figure className="mb-2 size-[172px]">
                 <img
                   className="w-full h-full block"
-                  src="null"
+                  src={item.imageLink}
                   alt="Book cover"
                 />
               </figure>
@@ -94,7 +123,7 @@ export default function Library() {
             <a className="relative snap-start w-full max-w-[200px] rounded-[4px] px-3 py-8 no-underline text-inherit">
               <audio></audio>
               <figure className="mb-2 size-[172px]">
-                <img className="w-full h-full block" src="" alt="Book cover" />
+                <img className="w-full h-full block" src={suggestedBooks.imageLink} alt="Book cover" />
               </figure>
               {/* finished book title */}
               <h3 className="mb-2 text-base font-bold text-[#032b41]">

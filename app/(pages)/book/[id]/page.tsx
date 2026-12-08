@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PageLayout from "../../PageLayout";
 export const instant = false;
 
@@ -126,7 +127,12 @@ export default async function Book({ params }) {
               {/* inner book button wrapper */}
               <div className="flex gap-4 mb-6">
                 {/* inner book read buttons */}
-                <button className="flex items-center justify-center w-[144px] h-12 bg-[#032b41] text-white text-base rounded cursor-pointer gap-2 transition-opacity">
+
+                <Link
+                  key={book.id}
+                  href={`/player/${book.id}`}
+                  className="flex items-center justify-center w-[144px] h-12 bg-[#032b41] text-white text-base rounded cursor-pointer gap-2 transition-opacity"
+                >
                   <div className="flex h-6 w-6">
                     <svg
                       className="w-full h-full"
@@ -142,7 +148,7 @@ export default async function Book({ params }) {
                     </svg>
                   </div>
                   <div className="">Read</div>
-                </button>
+                </Link>
                 <button className="flex items-center justify-center w-[144px] h-12 bg-[#032b41] text-white text-base rounded cursor-pointer gap-2 transition-opacity">
                   <div className="flex h-6 w-6">
                     <svg
