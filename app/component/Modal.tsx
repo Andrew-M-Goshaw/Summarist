@@ -10,7 +10,7 @@ type ModalProps = {
   onClose: () => void;
 };
 
-export default function Modal({onClose}: ModalProps) {
+export default function Modal({ onClose }: ModalProps) {
   const router = useRouter();
 
   async function handleLogin(e: FormEvent<HTMLFormElement>) {
@@ -126,7 +126,11 @@ export default function Modal({onClose}: ModalProps) {
           Don&apos;t have an account?
         </button>
         {/* Modal close button */}
-        <button className="auth__close--btn absolute right-3 top-3 flex cursor-pointer transition-opacity duration-200" onClick={onClose} type="button">
+        <button
+          className="auth__close--btn absolute right-3 top-3 flex cursor-pointer transition-opacity duration-200"
+          onClick={onClose}
+          type="button"
+        >
           <svg
             className="w-7 h-7"
             stroke="currentColor"
