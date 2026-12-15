@@ -54,8 +54,7 @@ const sales = () => {
                   </figure>
                   {/* plan features text */}
                   <div className="text-[rgb(57,69,71)] leading-[1.5]">
-                    <b>Key ideas in few min</b>{" "}
-                    with many books to read
+                    <b>Key ideas in few min</b> with many books to read
                   </div>
                 </div>
                 <div className="">
@@ -79,8 +78,7 @@ const sales = () => {
                   </figure>
                   {/* plan features text */}
                   <div className="text-[rgb(57,69,71)] leading-[1.5]">
-                    <b>3 million</b>{" "}
-                    people growing with Summarist everyday
+                    <b>3 million</b> people growing with Summarist everyday
                   </div>
                 </div>
                 <div className="">
@@ -101,8 +99,8 @@ const sales = () => {
                   </figure>
                   {/* plan features text */}
                   <div className="text-[rgb(57,69,71)] leading-[1.5]">
-                    <b>Precise recommendations</b>{" "}
-                    collections curated by experts
+                    <b>Precise recommendations</b> collections curated by
+                    experts
                   </div>
                 </div>
               </div>

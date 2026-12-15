@@ -20,9 +20,8 @@ export default function Login() {
               Log in to your account to see your library.
             </p>
             <Link
-              href="/Modal"
+              href={`/Modal`}
               className="flex h-10 w-[100px] min-w-[180px] items-center justify-center rounded bg-[#00fc76] text-[#032b41] text-base transition-colors duration-200"
-              type="submit"
             >
               Login
             </Link>

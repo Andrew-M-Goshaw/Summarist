@@ -5,6 +5,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/init";
 import { useRouter } from "next/navigation";
 import PageLayout from "../(pages)/PageLayout";
+import Link from "next/link";
 
 type ModalProps = {
   onClose: () => void;
@@ -41,7 +42,7 @@ export default function Modal({ onClose }: ModalProps) {
           <h2 className="mb-6 text-center text-xl font-bold text-[#032b41]">
             Log in to Summarist
           </h2>
-          <button className="btn guest__btn--wrapper relative flex w-full min-w-[180px] h-10 items-center justify-center rounded bg-[#3a579d] text-white text-base transition-colors duration-200">
+          <Link href={`/for-you`} className="btn guest__btn--wrapper relative flex w-full min-w-[180px] h-10 items-center justify-center rounded bg-[#3a579d] text-white text-base transition-colors duration-200">
             <figure className="absolute left-[2px] flex h-9 w-9 items-center justify-center rounded bg-transparent">
               <svg
                 className="h-[24px] w-[24px]"
@@ -57,7 +58,7 @@ export default function Modal({ onClose }: ModalProps) {
               </svg>
             </figure>
             <div className="null">Login as a Guest</div>
-          </button>
+          </Link>
           {/* auth separator */}
           <div className="auth__separator flex items-center my-4">
             <div className="auth__separator my-4 flex items-center before:block before:h-px before:flex-1 before:bg-[#bac8ce] before:content-[''] after:block after:h-px after:flex-1 after:bg-[#bac8ce] after:content-['']">

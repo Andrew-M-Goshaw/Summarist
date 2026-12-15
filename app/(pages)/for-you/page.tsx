@@ -1,4 +1,5 @@
 // import Image from "next/image";
+import { useState } from "react";
 import PageLayout from "../PageLayout";
 import Link from "next/link";
 export const instant = false;
@@ -23,6 +24,10 @@ async function getSuggestedBooks() {
     throw new Error("Could not load the suggested books");
   }
   return response.json();
+}
+
+function Loading({src, alt}) {
+  const [loaded, setLoaded] = useState(false);
 }
 
 export default async function ForYou() {
@@ -89,6 +94,19 @@ export default async function ForYou() {
           </h2>
           {/* For you recommended books class */}
           <div className="flex overflow-x-auto gap-[16px] mb-[32px] scroll-snap">
+            {loading ? (
+  // Show a placeholder while the book data is loading
+  <div className="flex gap-[16px] mb-[32px] overflow-x-auto">
+    {Array.from({ length: 4 }).map((_, index) => (
+      <div
+        key={index}
+        className="w-[172px] h-[172px] shrink-0 rounded-[4px] bg-gray-200 animate-pulse"
+      />
+    ))}
+  </div>
+) : (
+   // Once loaded, render your existing mapped books
+  <div className="flex gap-[16px] mb-[32px] overflow-x-auto scroll-snap">
             {item.map((item) => (
               <Link key={item.id} href={`/book/${item.id}`}>
                 <div className="relative scroll-snap-start py-[32px] px-[12px] no-underline rounded-[4px] max-w-[200px] w-full shrink-0">
@@ -153,6 +171,7 @@ export default async function ForYou() {
               </Link>
             ))}
           </div>
+)}
         </div>
         {/* Suggested For You Section Empty Div */}
         <div className="">
