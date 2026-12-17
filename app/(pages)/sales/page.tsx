@@ -1,10 +1,10 @@
 import React from "react";
 
-const sales = () => {
+const Sales = () => {
   return (
     <main>
       {/* wrapper */}
-      <div className="relative flex flex-col transition-[width] duration-300 md:ml-[-200px] md:w-[calc(100%_-_200px)] ml-0 w-full">
+      <div className="relative flex flex-col transition-[width] duration-300 ml-0 w-full">
         {/* plan */}
         <div className="w-full">
           {/* plan header wrapper */}
@@ -25,7 +25,7 @@ const sales = () => {
               </h3>
               {/* plan img mask */}
               <figure className="flex justify-center max-w-[340px] mx-auto rounded-t-[180px] overflow-hidden">
-                <img src={"./pricing-top.png"} className="w-full h-full" />
+                <img src={"/pricing-top.png"} className="w-full h-full" />
               </figure>
             </div>
           </div>
@@ -109,26 +109,25 @@ const sales = () => {
                 Choose the plan that fits you
               </h2>
               {/* plan card - active */}
-              <div className="flex bg-[rgb(241,246,244)] cursor-pointer max-w-[680px] gap-6 p-6 rounded-[4px] mx-auto border-4 border-solid border-[rgb(43,224,128)]">
+              <div className="flex flex-col bg-[rgb(241,246,244)] cursor-pointer max-w-[680px] gap-6 p-6 rounded-[4px] mx-auto border-4 border-solid border-[rgb(43,224,128)]">
                 {/* plan card circle */}
                 <div className="relative w-6 h-6 flex items-center justify-center rounded-full border-2 border-solid border-black">
                   {/* plan card dot */}
                   <div className="absolute w-[6px] h-[6px] bg-black rounded-full"></div>
                   {/* plan card content */}
-                  <div className="">
-                    {/* plan card title */}
-                    <div className="font-semibold text-[rgb(3,43,65)] mb-2 max-[768px]:text-[16px]">
-                      Premium Plus Yearly
-                    </div>
-                    {/* plan price */}
-                    <div className="text-[24px] font-bold text-[rgb(3,43,65)] mb-2 max-[768px]:text-[20px]">
-                      $99.99/month
-                    </div>
-                    {/* plan card text */}
-                    <div className="text-[rgb(107,117,123)] text-[14px] max-[768px]:text-[12px]">
-                      7-day free trial included
-                    </div>
-                  </div>
+                </div>
+                <div className=""></div>
+                {/* plan card title */}
+                <div className="font-semibold text-[rgb(3,43,65)] mb-2 max-[768px]:text-[16px]">
+                  Premium Plus Yearly
+                </div>
+                {/* plan price */}
+                <div className="text-[24px] font-bold text-[rgb(3,43,65)] mb-2 max-[768px]:text-[20px]">
+                  $99.99/year
+                </div>
+                {/* plan card text */}
+                <div className="text-[rgb(107,117,123)] text-[14px] max-[768px]:text-[12px]">
+                  7-day free trial included
                 </div>
               </div>
               {/* plan card separator */}
@@ -404,4 +403,4 @@ const sales = () => {
   );
 };
 
-export default sales;
+export default Sales;

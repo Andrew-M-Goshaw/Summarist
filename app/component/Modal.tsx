@@ -3,8 +3,9 @@
 import { FormEvent } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/init";
+// import { GoogleAuthProvider } from "firebase/auth/web-extension";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { useRouter } from "next/navigation";
-import PageLayout from "../(pages)/PageLayout";
 import Link from "next/link";
 
 type ModalProps = {
@@ -31,6 +32,20 @@ export default function Modal({ onClose }: ModalProps) {
     }
   }
 
+  const handleGoogleLogin = async () => {
+    const provider = new GoogleAuthProvider();
+
+    try {
+      const result = await signInWithPopup(auth, provider);
+      console.log("Signed in:", result.user);
+
+      onClose();
+      router.push("/for-you");
+    } catch (error) {
+      console.error("Google sign-in failed:", error);
+    }
+  };
+
   return (
     // auth wrapper
     <div className="fixed left-0 top-0 z-[9999] flex h-full w-full flex-col items-center justify-center bg-black/75">
@@ -42,7 +57,10 @@ export default function Modal({ onClose }: ModalProps) {
           <h2 className="mb-6 text-center text-xl font-bold text-[#032b41]">
             Log in to Summarist
           </h2>
-          <Link href={`/for-you`} className="btn guest__btn--wrapper relative flex w-full min-w-[180px] h-10 items-center justify-center rounded bg-[#3a579d] text-white text-base transition-colors duration-200">
+          <Link
+            href={`/for-you`}
+            className="btn guest__btn--wrapper relative flex w-full min-w-[180px] h-10 items-center justify-center rounded bg-[#3a579d] text-white text-base transition-colors duration-200"
+          >
             <figure className="absolute left-[2px] flex h-9 w-9 items-center justify-center rounded bg-transparent">
               <svg
                 className="h-[24px] w-[24px]"
@@ -70,10 +88,14 @@ export default function Modal({ onClose }: ModalProps) {
             </div>
           </div>
           {/* Google login */}
-          <button className="btn google__btn--wrapper relative flex w-full h-10 min-w-[180px] items-center justify-center rounded bg-[#4285f4] text-base text-white transition-colors duration-200">
+          <button
+            className="btn google__btn--wrapper relative flex w-full h-10 min-w-[180px] items-center justify-center rounded bg-[#4285f4] text-base text-white transition-colors duration-200"
+            type="button"
+            onClick={handleGoogleLogin}
+          >
             <figure className="absolute left-[2px] flex h-9 w-9 items-center justify-center rounded lg-white">
               <img
-                href="/google.png"
+                src="/google.png"
                 className="w-[24px] h-[24px]"
                 loading="lazy"
                 width="100"
