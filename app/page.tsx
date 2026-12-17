@@ -259,7 +259,7 @@ export default function Home() {
                 </div>
                 <div className="text-[#394547] tracking-tight leading-normal">
                   I love this app! It provides
-                  <b>concise and accurate summaries</b> of books in a way that
+                  <b> concise and accurate summaries</b> of books in a way that
                   is easy to understand. It&apos;s also very user-friendly and
                   intuitive.
                 </div>
@@ -277,7 +277,7 @@ export default function Home() {
                 </div>
                 <div className="text-[#394547] tracking-tight leading-normal">
                   This app is a great way to get the main takeaways from a book
-                  without having to read the entire thing.
+                  without having to read the entire thing.{" "}
                   <b>The summaries are well-written and informative.</b>{" "}
                   Definitely worth downloading.
                 </div>
@@ -316,46 +316,51 @@ export default function Home() {
             <div className="text-2xl text-[#032b41] text-center mb-8 font-bold">
               Start growing with Summarist now
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-              <div className="bg-[#d7e9ff] flex flex-col items-center text-center py-6 pb-10 rounded-[12px]">
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-[#d7e9ff] flex flex-col items-center text-center px-4 pt-6 pb-10 rounded-[12px]">
                 <div className="flex items-center h-[60px] gap-1">
                   <BiCrown />
                 </div>
+
                 <div className="text-3xl text-[#032b41] font-semibold mb-4">
                   3 Million
                 </div>
+
                 <div className="text-[#394547] font-light">
                   Downloads on all platforms
                 </div>
-                <div className="bg-[#d7e9ff] flex flex-col items-center text-center py-6 pb-10 rounded-[12px]">
-                  <div className="flex items-center h-[60px] gap-1">
-                    <svg className="text-[#0365f2] w-12 h-12">
-                      <svg className="w-5 h-5">
-                        <BsStarFill />
-                        <BsStarFill />
-                        <BsStarFill />
-                        <BsStarFill />
-                        <BsStarHalf />
-                      </svg>
-                    </svg>
-                  </div>
-                  <div className="text-3xl text-[#032b41] font-semibold mb-4">
-                    4.5 Stars
-                  </div>
-                  <div className="text-[#394547] font-light">
-                    Average ratings on iOS and Google Play
-                  </div>
+              </div>
+
+              <div className="bg-[#d7e9ff] flex flex-col items-center text-center px-4 pt-6 pb-10 rounded-[12px]">
+                <div className="flex items-center justify-center h-[60px] gap-1 text-[#0365f2] text-2xl">
+                  <BsStarFill />
+                  <BsStarFill />
+                  <BsStarFill />
+                  <BsStarFill />
+                  <BsStarHalf />
                 </div>
-                <div className="bg-[#d7e9ff] flex flex-col items-center text-center py-6 pb-10 rounded-[12px]">
-                  <div className="flex items-center h-[60px] gap-1">
-                    <RiLeafLine />
-                  </div>
-                  <div className="text-3xl text-[#032b41] font-semibold mb-4">
-                    97%
-                  </div>
-                  <div className="text-[#394547] font-light">
-                    Of Summarist members create a better reading habit
-                  </div>
+
+                <div className="text-3xl text-[#032b41] font-semibold mb-4">
+                  4.5 Stars
+                </div>
+
+                <div className="text-[#394547] font-light">
+                  Average ratings on iOS and Google Play
+                </div>
+              </div>
+
+              <div className="bg-[#d7e9ff] flex flex-col items-center text-center px-4 pt-6 pb-10 rounded-[12px]">
+                <div className="flex items-center h-[60px] gap-1">
+                  <RiLeafLine />
+                </div>
+
+                <div className="text-3xl text-[#032b41] font-semibold mb-4">
+                  97%
+                </div>
+
+                <div className="text-[#394547] font-light">
+                  Of Summarist members create a better reading habit
                 </div>
               </div>
             </div>

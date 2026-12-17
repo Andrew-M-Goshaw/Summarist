@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PageLayout from "../../PageLayout";
+import SaveButton from "@/app/component/SaveButton";
 export const instant = false;
 
 export default async function Book({ params }) {
@@ -181,8 +182,14 @@ export default async function Book({ params }) {
                     <path d="M 2 2 a 2 2 0 0 1 2 -2 h 8 a 2 2 0 0 1 2 2 v 13.5 a 0.5 0.5 0 0 1 -0.777 0.416 L 8 13.101 l -5.223 2.815 A 0.5 0.5 0 0 1 2 15.5 V 2 Z m 2 -1 a 1 1 0 0 0 -1 1 v 12.566 l 4.723 -2.482 a 0.5 0.5 0 0 1 0.554 0 L 13 14.566 V 2 a 1 1 0 0 0 -1 -1 H 4 Z"></path>
                   </svg>
                 </div>
-                {/* bookmark text */}
-                <div className="">Add title to My Library</div>
+                {/* bookmark button */}
+                <SaveButton
+                  type="button"
+                  className="flex items-center gap-2 text-[#032b41] font-medium"
+                >
+                  {/* Bookmark icon */}
+                  <span>Add title to My Library</span>
+                </SaveButton>
               </div>
               {/* inner book secondary title */}
               <div className="text-[#032b41] font-semibold text-[18px] mb-4">
@@ -237,10 +244,9 @@ export default async function Book({ params }) {
             <div className="max-[992px]:flex max-[992px]:justify-center">
               <figure className="h-[300px] w-[300px] min-w-[300px]">
                 <img
-                  className="w-full h-full block"
+                  className="w-full h-full block object-cover"
                   src={book.imageLink}
                   alt={book.title}
-                  className="h-full w-full object-cover"
                 />
               </figure>
             </div>

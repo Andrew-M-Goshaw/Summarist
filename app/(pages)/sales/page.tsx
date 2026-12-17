@@ -1,6 +1,51 @@
+"use client";
+
 import React from "react";
+import { useState } from "react";
+import Modal from "@/app/component/Modal";
+
+type ModalProps = {
+  onClose: () => void;
+  onLoginSuccess: () => void;
+};
+
+export function ModalProps({ onClose, onLoginSuccess }: ModalProps) {
+  return (
+    <div>
+      {/* Your login form goes here */}
+      <button onClick={onLoginSuccess}>Log in</button>
+      <button onClick={onClose}>Close</button>
+    </div>
+  );
+}
 
 const Sales = () => {
+  const [openFaq, setOpenFaq] = useState(null);
+  const [selectedPlan, setSelectedPlan] = useState("yearly");
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
+
+  //Replace these placeholders with your app's real auth and navigation logic.
+  const isLoggedIn = false;
+
+  const handleContinue = () => {
+    if (!isLoggedIn) {
+      setIsLoginOpen(true);
+      return;
+    }
+
+    continueToCheckout(selectedPlan);
+  };
+
+  const handleLoginSuccess = () => {
+    setIsLoginOpen(false);
+    continueToCheckout(selectedPlan);
+  };
+
+  const continueToCheckout = (plan) => {
+    //Send the user to checkout, or start your subscription flow.
+    // Pass `plan` so checkout knows whether yearly or monthly was selected.
+  };
+
   return (
     <main>
       {/* wrapper */}
@@ -109,7 +154,11 @@ const Sales = () => {
                 Choose the plan that fits you
               </h2>
               {/* plan card - active */}
-              <div className="flex flex-col bg-[rgb(241,246,244)] cursor-pointer max-w-[680px] gap-6 p-6 rounded-[4px] mx-auto border-4 border-solid border-[rgb(43,224,128)]">
+              <button
+                type="button"
+                className="flex flex-col items-center justify-center text-center bg-[rgb(241,246,244)] cursor-pointer max-w-[680px] gap-6 p-6 rounded-[4px] mx-auto border-4 border-solid border-[rgb(43,224,128)]"
+                onClick={() => setSelectedPlan("yearly")}
+              >
                 {/* plan card circle */}
                 <div className="relative w-6 h-6 flex items-center justify-center rounded-full border-2 border-solid border-black">
                   {/* plan card dot */}
@@ -129,7 +178,7 @@ const Sales = () => {
                 <div className="text-[rgb(107,117,123)] text-[14px] max-[768px]:text-[12px]">
                   7-day free trial included
                 </div>
-              </div>
+              </button>
               {/* plan card separator */}
               <div className="flex items-center text-[14px] text-[rgb(107,117,123)] max-w-[240px] gap-2 my-6 mx-auto">
                 {/* separator - or */}
@@ -138,7 +187,11 @@ const Sales = () => {
                 </div>
               </div>
               {/* plan card */}
-              <div className="flex bg-[rgb(241,246,244)] cursor-pointer max-w-[680px] gap-6 p-6 border-4 border-solid border-[rgb(186,200,206)] rounded-[4px] mx-auto">
+              <button
+                type="button"
+                className="flex items-center justify-center text-center bg-[rgb(241,246,244)] cursor-pointer max-w-[680px] gap-6 p-6 border-4 border-solid border-[rgb(186,200,206)] rounded-[4px] mx-auto"
+                onClick={() => setSelectedPlan("monthly")}
+              >
                 {/* plan card circle */}
                 <div className="relative w-6 h-6 flex items-center justify-center rounded-full border-2 border-solid border-black"></div>
                 {/* plan card content */}
@@ -156,114 +209,206 @@ const Sales = () => {
                     No trial included
                   </div>
                 </div>
-              </div>
+              </button>
               {/* plan card CTA */}
               <div className="sticky bottom-0 z-[1] flex flex-col items-center bg-white py-8 gap-4">
                 {/* CTA button */}
                 <span className="">
-                  <button className="cursor-pointer outline-none border-0 bg-[rgb(43,217,124)] text-[rgb(3,43,65)] h-10 w-[300px] min-w-[180px] text-base flex items-center justify-center rounded-[4px] transition-[background-color] duration-200">
+                  <button
+                    type="button"
+                    className="cursor-pointer outline-none border-0 bg-[rgb(43,217,124)] text-[rgb(3,43,65)] h-10 w-[300px] min-w-[180px] text-base flex items-center justify-center rounded-[4px] transition-[background-color] duration-200"
+                    onClick={handleContinue}
+                  >
                     <span className="">Start your 7-day free trial</span>
                   </button>
                 </span>
+
+                {/* Login Modal Logic */}
+                {isLoginOpen && (
+                  <Modal
+                    onClose={() => setIsLoginOpen(false)}
+                    onLoginSuccess={handleLoginSuccess}
+                  />
+                )}
+
                 {/* disclaimer */}
                 <p className="text-[12px] text-[rgb(107,117,123)] text-center">
                   Cancel your trial at any time before it ends, and you
                   won&apos;t be charged.
                 </p>
               </div>
+
               {/* FAQ wrapper */}
               <div className="box-border font-[Roboto,sans-serif] m-0 p-0">
-                {/* accordian card */}
+                {/* First Accordian Card */}
                 <div className="mb-2 border-b border-solid border-[rgb(221,221,221)] overflow-hidden">
                   {/* accordian card header */}
-                  <div className="flex justify-between items-center cursor-pointer py-6 gap-2">
+                  <button
+                    type="button"
+                    className="flex justify-between items-center cursor-pointer py-6 gap-2"
+                    onClick={() => setOpenFaq(openFaq === 0 ? null : 0)}
+                    aria-expanded={openFaq === 0}
+                  >
                     {/* accordian card title */}
-                    <div className="font-medium relative mb-0 text-[rgb(3,43,65)] transition-[0.3s] max-[768px]:text-[20px]">
+                    <span className="font-medium relative mb-0 text-[rgb(3,43,65)] transition-[0.3s] max-[768px]:text-[20px]">
                       How does the free 7-day trial work?
-                    </div>
+                    </span>
                     {/* accordian icon */}
                     <svg
-                      className="w-6 h-6 min-w-6 transition-transform duration-300 rotate-180"
+                      className={`w-6 h-6 min-w-6 transition-transform duration-300 ${
+                        openFaq === 0 ? "rotate-180" : ""
+                      }`}
                       stroke="currentColor"
                       fill="currentColor"
                       strokeWidth="0"
                       viewBox="0 0 16 16"
+                      aria-hidden="true"
                       height="1em"
                       width="1em"
                       xmlns="http://www.w3.org/2000/svg"
                     >
                       <path d="M 1.646 4.646 a 0.5 0.5 0 0 1 0.708 0 L 8 10.293 l 5.646 -5.647 a 0.5 0.5 0 0 1 0.708 0.708 l -6 6 a 0.5 0.5 0 0 1 -0.708 0 l -6 -6 a 0.5 0.5 0 0 1 0 -0.708 Z"></path>
                     </svg>
-                  </div>
+                  </button>
+
+                  {openFaq === 0 && (
+                    <p className="pb-6 text-[rgb(3, 43, 65)]">
+                      Begin your complimentary 7-day trial with a Summarist
+                      annual membership. You are under no obligation to continue
+                      your subscription, and you will only be billed when the
+                      trial period expires. With Premium access, you can learn
+                      at your own pace and as frequently as you desire, and you
+                      may terminate your subscription prior to the conclusion of
+                      the 7-day free trial.
+                    </p>
+                  )}
                 </div>
+
+                {/* Second Accordian Card */}
                 <div className="mb-2 border-b border-solid border-[rgb(221,221,221)] overflow-hidden">
-                  <div className="flex justify-between items-center cursor-pointer py-6 gap-2">
-                    <div className="font-medium relative mb-0 text-[rgb(3,43,65)] transition-[0.3s] max-[768px]:text-[20px]">
+                  <button
+                    type="button"
+                    className="flex justify-between items-center cursor-pointer py-6 gap-2 text-left"
+                    onClick={() => setOpenFaq(openFaq === 1 ? null : 1)}
+                    aria-expanded={openFaq === 1}
+                  >
+                    <span className="font-medium relative mb-0 text-[rgb(3,43,65)] transition-[0.3s] max-[768px]:text-[20px]">
                       Can I switch subscriptions from monthly to yearly, or
                       yearly to monthly?
-                    </div>
+                    </span>
                     {/* accordian icon */}
                     <svg
-                      className="w-6 h-6 min-w-6 transition-transform duration-300 rotate-180"
+                      className={`w-6 h-6 min-w-6 transition-transform duration-300 ${
+                        openFaq === 1 ? "rotate-180" : ""
+                      }`}
                       stroke="currentColor"
                       fill="currentColor"
                       strokeWidth="0"
                       viewBox="0 0 16 16"
+                      aria-hidden="true"
                       height="1em"
                       width="1em"
                       xmlns="http:www.w3.org/2000/svg"
                     >
                       <path d="M 1.646 4.646 a 0.5 0.5 0 0 1 0.708 0 L 8 10.293 l 5.646 -5.647 a 0.5 0.5 0 0 1 0.708 0.708 l -6 6 a 0.5 0.5 0 0 1 -0.708 0 l -6 -6 a 0.5 0.5 0 0 1 0 -0.708 Z"></path>
                     </svg>
-                  </div>
+                  </button>
+
+                  {openFaq === 1 && (
+                    <p className="pb-6 text-[rgb(3, 43, 65)]">
+                      While an annual plan is active, it is not feasible to
+                      switch to a monthly plan. However, once the current month
+                      ends, transitioning from a monthly plan to an annual plan
+                      is an option.
+                    </p>
+                  )}
                 </div>
+
+                {/* Third Accordian Card */}
                 <div className="mb-2 border-b border-solid border-[rgb(221,221,221)] overflow-hidden">
-                  <div className="flex justify-between items-center cursor-pointer py-6 gap-2">
+                  <button
+                    type="button"
+                    className="flex justify-between items-center cursor-pointer py-6 gap-2 text-left"
+                    onClick={() => setOpenFaq(openFaq === 2 ? null : 2)}
+                    aria-expanded={openFaq === 2}
+                  >
                     <div className="font-medium relative mb-0 text-[rgb(3,43,65)] transition-[0.3s] max-[768px]:text-[20px]">
                       What&apos;s included in the Premium plan?
                     </div>
                     {/* accordian icon */}
                     <svg
-                      className="w-6 h-6 min-w-6 transition-transform duration-300 rotate-180"
+                      className={`w-6 h-6 min-w-6 transition-transform duration-300 ${
+                        openFaq === 2 ? "rotate-180" : ""
+                      }`}
                       stroke="currentColor"
                       fill="currentColor"
                       strokeWidth="0"
                       viewBox=" 0 0 16 16"
+                      aria-hidden="true"
                       height="1em"
                       width="1em"
                       xmlns="www.w3.org/2000/svg"
                     >
                       <path d="M 1.646 4.646 a 0.5 0.5 0 0 1 0.708 0 L 8 10.293 l 5.646 -5.647 a 0.5 0.5 0 0 1 0.708 0.708 l -6 6 a 0.5 0.5 0 0 1 -0.708 0 l -6 -6 a 0.5 0.5 0 0 1 0 -0.708 Z"></path>
                     </svg>
-                  </div>
+                  </button>
+
+                  {openFaq === 2 && (
+                    <p className="pb-6 text-[rgb(3,43,65)]">
+                      Premium membership provides you with the ultimate
+                      Summarist experience, including unrestricted entry to many
+                      best-selling books high-quality audio, the ability to
+                      download titles for offline reading, and the option to
+                      send your reads to your Kindle.
+                    </p>
+                  )}
                 </div>
+
+                {/* Fourth Accordian Card */}
                 <div className="mb-2 border-b border-solid border-[rgb(221,221,221)] overflow-hidden">
-                  <div className="flex justify-between items-center cursor-pointer py-6 gap-2">
+                  <button
+                    type="button"
+                    className="flex justify-between items-center cursor-pointer py-6 gap-2 text-left"
+                    onClick={() => setOpenFaq(openFaq === 3 ? null : 3)}
+                    aria-expanded={openFaq === 3}
+                  >
                     <div className="font-medium relative mb-0 text-[rgb(3,43,65)] transition-[0.3s] max-[768px]:text-[20px]">
                       Can I cancel during my trial or subscription?
                     </div>
                     {/* accordian icon */}
                     <svg
-                      className="w-6 h-6 min-w-6 transition-transform duration-300 rotate-180"
+                      className={`w-6 h-6 min-w-6 transition-transform duration-300 ${
+                        openFaq === 3 ? "rotate-180" : ""
+                      }`}
                       stroke="currentColor"
                       fill="currentColor"
                       strokeWidth="0"
                       viewBox="0 0 16 16"
+                      aria-hidden="true"
                       height="1em"
                       width="1em"
                       xmlns="http://www.w3.org/2000/svg"
                     >
                       <path d="M 1.646 4.646 a 0.5 0.5 0 0 1 0.708 0 L 8 10.293 l 5.646 -5.647 a 0.5 0.5 0 0 1 0.708 0.708 l -6 6 a 0.5 0.5 0 0 1 -0.708 0 l -6 -6 a 0.5 0.5 0 0 1 0 -0.708 Z"></path>
                     </svg>
-                  </div>
-                  {/* collapse */}
-                  <div className="relative overflow-hidden transition-[height] duration-[350ms]">
-                    <div className="min-h-[1px] pb-6 text-[rgb(57,69,71)] leading-[1.5] max-[768px]:text-[14px]">
+                  </button>
+
+                  {openFaq === 3 && (
+                    <p className="pb-6 text-[rgb(3,43,65)]">
                       You will not be charged if you cancel your trial before
                       its conclusion. While you will not have complete access to
                       the entire Summarist library, you can still expand your
                       knowledge with one curated book per day.
-                    </div>
+                    </p>
+                  )}
+                </div>
+                {/* collapse */}
+                <div className="relative overflow-hidden transition-[height] duration-[350ms]">
+                  <div className="min-h-[1px] pb-6 text-[rgb(57,69,71)] leading-[1.5] max-[768px]:text-[14px]">
+                    You will not be charged if you cancel your trial before its
+                    conclusion. While you will not have complete access to the
+                    entire Summarist library, you can still expand your
+                    knowledge with one curated book per day.
                   </div>
                 </div>
               </div>

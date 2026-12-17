@@ -1,26 +1,37 @@
-"use client";
+import PageLayout from "../PageLayout";
+import BookSkeletons from "./BookSkeletons";
 
-import { useState } from "react";
-
-const Loading = () => {
-  const [loading] = useState(false);
-
+export default function Loading() {
   return (
-    <div>
-      <div className="flex overflow-x-auto gap-[16px] mb-[32px] scroll-snap">
-        {loading && (
-          <div className="flex gap-[16px] mb-[32px] overflow-x-auto">
-            {Array.from({ length: 4 }).map((_, index) => (
-              <div
-                key={index}
-                className="w-[172px] h-[172px] shrink-0 rounded-[4px] bg-gray-200 animate-pulse"
-              />
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-};
+    <PageLayout>
+      <div className="w-full min-w-0 py-10">
+        {/* Selected Book */}
+        <h1 className="mb-4 text-[22px] font-bold text-[#032b41]">
+          Selected just for you
+        </h1>
 
-export default Loading;
+        <div className="mb-6 h-[188px] w-full rounded bg-gray-200 motion-safe:animate-pulse md:w-2/3 lg:w-1/2" />
+
+        {/* Recommended Books */}
+        <h2 className="mb-4 text-[22px] font-bold text-[#032b41]">
+          Recommended For You
+        </h2>
+
+        <p className="mb-4 font-light text-[#394547]">
+          We think you&apos;ll like these
+        </p>
+
+        <BookSkeletons label="recommended books" />
+
+        {/* Suggested Books */}
+        <h2 className="mb-4 text-[22px] font-bold text-[#032b41]">
+          Suggested Books
+        </h2>
+
+        <p className="mb-4 font-light text-[#394547]">Browse those books</p>
+
+        <BookSkeletons label="suggested books" />
+      </div>
+    </PageLayout>
+  );
+}
