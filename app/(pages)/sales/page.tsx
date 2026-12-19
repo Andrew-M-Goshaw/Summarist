@@ -159,7 +159,7 @@ const Sales = () => {
                 aria-pressed={selectedPlan === "yearly"}
                 onClick={() => setSelectedPlan("yearly")}
                 className={`flex flex-col items-center justify-center gap-6 rounded-[4px] border-4 p-6 mx-auto cursor-pointer
-    ${selectedPlan ? "border-[rgb(43,224,128)]" : "border-[rgb(186,200,206)]"}`}
+    ${selectedPlan === "yearly" ? "border-[rgb(43,224,128)]" : "border-[rgb(186,200,206)]"}`}
               >
                 {/* plan card circle */}
                 <div className="relative w-6 h-6 flex items-center justify-center rounded-full border-2 border-solid border-black">
@@ -194,7 +194,7 @@ const Sales = () => {
                 aria-pressed={selectedPlan === "monthly"}
                 onClick={() => setSelectedPlan("monthly")}
                 className={`flex flex-col items-center justify-center gap-6 rounded-[4px] border-4 p-6 mx-auto cursor-pointer
-    ${selectedPlan ? "border-[rgb(43,224,128)]" : "border-[rgb(186,200,206)]"}`}
+    ${selectedPlan === "monthly" ? "border-[rgb(43,224,128)]" : "border-[rgb(186,200,206)]"}`}
               >
                 {/* plan card circle */}
                 <div className="relative w-6 h-6 flex items-center justify-center rounded-full border-2 border-solid border-black"></div>
