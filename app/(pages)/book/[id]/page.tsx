@@ -183,13 +183,7 @@ export default async function Book({ params }) {
                   </svg>
                 </div>
                 {/* bookmark button */}
-                <SaveButton
-                  type="button"
-                  className="flex items-center gap-2 text-[#032b41] font-medium"
-                >
-                  {/* Bookmark icon */}
-                  <span>Add title to My Library</span>
-                </SaveButton>
+                <SaveButton book={book} />
               </div>
               {/* inner book secondary title */}
               <div className="text-[#032b41] font-semibold text-[18px] mb-4">
