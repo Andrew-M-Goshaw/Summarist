@@ -158,27 +158,30 @@ const Sales = () => {
                 type="button"
                 aria-pressed={selectedPlan === "yearly"}
                 onClick={() => setSelectedPlan("yearly")}
-                className={`flex flex-col items-center justify-center gap-6 rounded-[4px] border-4 p-6 mx-auto cursor-pointer
+                className={`flex items-center min-w-[75%] justify-start gap-6 rounded-[4px] border-4 p-6 mx-auto cursor-pointer
     ${selectedPlan === "yearly" ? "border-[rgb(43,224,128)]" : "border-[rgb(186,200,206)]"}`}
               >
                 {/* plan card circle */}
                 <div className="relative w-6 h-6 flex items-center justify-center rounded-full border-2 border-solid border-black">
                   {/* plan card dot */}
-                  <div className="absolute w-[6px] h-[6px] bg-black rounded-full"></div>
+                  {selectedPlan === "yearly" && (
+                    <div className="absolute w-[6px] h-[6px] bg-black rounded-full"></div>
+                  )}
                   {/* plan card content */}
                 </div>
-                <div className=""></div>
-                {/* plan card title */}
-                <div className="font-semibold text-[rgb(3,43,65)] mb-2 max-[768px]:text-[16px]">
-                  Premium Plus Yearly
-                </div>
-                {/* plan price */}
-                <div className="text-[24px] font-bold text-[rgb(3,43,65)] mb-2 max-[768px]:text-[20px]">
-                  $99.99/year
-                </div>
-                {/* plan card text */}
-                <div className="text-[rgb(107,117,123)] text-[14px] max-[768px]:text-[12px]">
-                  7-day free trial included
+                <div>
+                  {/* plan card title */}
+                  <div className="font-semibold text-[rgb(3,43,65)] mb-2 max-[768px]:text-[16px]">
+                    Premium Plus Yearly
+                  </div>
+                  {/* plan price */}
+                  <div className="text-[24px] font-bold text-[rgb(3,43,65)] mb-2 max-[768px]:text-[20px]">
+                    $99.99/year
+                  </div>
+                  {/* plan card text */}
+                  <div className="text-[rgb(107,117,123)] text-[14px] max-[768px]:text-[12px]">
+                    7-day free trial included
+                  </div>
                 </div>
               </button>
               {/* plan card separator */}
@@ -193,11 +196,16 @@ const Sales = () => {
                 type="button"
                 aria-pressed={selectedPlan === "monthly"}
                 onClick={() => setSelectedPlan("monthly")}
-                className={`flex flex-col items-center justify-center gap-6 rounded-[4px] border-4 p-6 mx-auto cursor-pointer
+                className={`flex items-center min-w-[75%] justify-start gap-6 rounded-[4px] border-4 p-6 mx-auto cursor-pointer
     ${selectedPlan === "monthly" ? "border-[rgb(43,224,128)]" : "border-[rgb(186,200,206)]"}`}
               >
                 {/* plan card circle */}
-                <div className="relative w-6 h-6 flex items-center justify-center rounded-full border-2 border-solid border-black"></div>
+                <div className="relative w-6 h-6 flex items-center justify-center rounded-full border-2 border-solid border-black">
+                  {/* plan card circle-dot */}
+                  {selectedPlan === "monthly" && (
+                    <div className="absolute w-[6px] h-[6px] bg-black rounded-full"></div>
+                  )}
+                </div>
                 {/* plan card content */}
                 <div className="">
                   {/* plan card title */}
@@ -223,7 +231,11 @@ const Sales = () => {
                     className="cursor-pointer outline-none border-0 bg-[rgb(43,217,124)] text-[rgb(3,43,65)] h-10 w-[300px] min-w-[180px] text-base flex items-center justify-center rounded-[4px] transition-[background-color] duration-200"
                     onClick={handleContinue}
                   >
-                    <span className="">Start your 7-day free trial</span>
+                    <span className="">
+                      {selectedPlan === "yearly"
+                        ? "Start your 7-day free trial"
+                        : "Try it out first"}
+                    </span>
                   </button>
                 </span>
 
@@ -417,130 +429,116 @@ const Sales = () => {
                 </div>
               </div>
             </div>
-
-            <footer>
-              {/* container */}
-              <div className="w-full py-10">
-                {/* container */}
-                <div className="w-full max-w-[1070px] mx-auto px-6 py-0">
-                  {/* footer top wrpaper */}
-                  <div className="relative flex justify-between text-[14px] my-8 mt-8 mb-16 max-[768px]:flex-col max-[768px]:gap-8">
-                    {/* footer block */}
-                    <div className="z-[1]">
-                      {/* footer link title */}
-                      <h3 className="font-semibold mb-4 text-[18px] text-[rgb(3,43,65)]">
+            {/* use the same footer as the homepage */}
+            <footer className="bg-[#f1f6f4]">
+              <div className="py-10 w-full">
+                <div className="max-w-[1070px] w-full mx-auto px-6">
+                  <div className="relative flex justify-between text-sm my-8 mx-auto">
+                    <div className="z-10">
+                      <div className="font-semibold mb-4 text-lg text-[#032b41]">
                         Actions
-                      </h3>
-                      {/* footer link wrapper */}
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      </div>
+                      <div className="mb-3 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Summarist Magazine
                         </a>
                       </div>
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      <div className="mb-3 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Cancel Subscription
                         </a>
                       </div>
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      <div className="mb-3 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Help
                         </a>
                       </div>
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      <div className="mb-0 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Contact Us
                         </a>
                       </div>
                     </div>
-                    <div className="z-[1]">
-                      {/* footer link title */}
-                      <h3 className="font-semibold mb-4 text-[18px] text-[rgb(3,43,65)]">
+                    <div className="z-10">
+                      <div className="font-semibold mb-4 text-lg text-[#032b41]">
                         Useful Links
-                      </h3>
-                      {/* footer link wrapper */}
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      </div>
+                      <div className="mb-3 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Pricing
                         </a>
                       </div>
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      <div className="mb-3 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Summarist Business
                         </a>
                       </div>
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      <div className="mb-3 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Gift Cards
                         </a>
                       </div>
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      <div className="mb-0 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Authors & Publishers
                         </a>
                       </div>
                     </div>
-                    <div className="z-[1]">
-                      {/* footer link title */}
-                      <h3 className="font-semibold mb-4 text-[18px] text-[rgb(3,43,65)]">
+                    <div className="z-10">
+                      <div className="font-semibold mb-4 text-lg text-[#032b41]">
                         Company
-                      </h3>
-                      {/* footer link wrapper */}
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      </div>
+                      <div className="mb-3 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           About
                         </a>
                       </div>
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      <div className="mb-3 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Careers
                         </a>
                       </div>
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      <div className="mb-3 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Partners
                         </a>
                       </div>
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      <div className="mb-0 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Code of Conduct
                         </a>
                       </div>
                     </div>
-                    <div className="z-[1]">
-                      {/* footer link title */}
-                      <h3 className="font-semibold mb-4 text-[18px] text-[rgb(3,43,65)]">
+                    <div className="z-10">
+                      <div className="font-semibold mb-4 text-lg text-[#032b41]">
                         Other
-                      </h3>
-                      {/* footer link wrapper */}
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      </div>
+                      <div className="mb-3 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Sitemap
                         </a>
                       </div>
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      <div className="mb-3 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Legal Notices
                         </a>
                       </div>
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      <div className="mb-3 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Terms of Service
                         </a>
                       </div>
-                      <div className="mb-3 leading-none">
-                        <a className="text-[rgb(57,69,71)] text-[14px] cursor-not-allowed no-underline">
+                      <div className="mb-0 leading-tight">
+                        <a className="text-[#394547] text-sm cursor-not-allowed">
                           Privacy Policies
                         </a>
                       </div>
                     </div>
                   </div>
-                  {/* footer copyright wrapper */}
                   <div className="flex justify-center items-center">
-                    {/* footer copyright */}
-                    <p className="text-[rgb(3,43,65)] font-medium">
+                    <div className="text-[#032b41] font-medium">
                       Copyright &copy; 2023 Summarist
-                    </p>
+                    </div>
                   </div>
                 </div>
               </div>

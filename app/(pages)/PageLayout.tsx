@@ -1,10 +1,47 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function PageLayout({ children }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [books, setBooks] = useState([]);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const query = search.trim();
+
+    // Avoid making a request for an empty search.
+    if (!query) {
+      setBooks([]);
+      setError("");
+      return;
+    }
+
+    // Start the 300 ms timer whenever the search text changes.
+    const timerId = setTimeout(async () => {
+      try {
+        setError("");
+
+        const response = await fetch(
+          `https://us-central1-summaristt.cloudfunctions.net/getBooksByAuthorOrTitle?search=${encodeURIComponent(query)}`,
+        );
+
+        if (!response.ok) {
+          throw new Error(`Search failed (${response.status})`);
+        }
+
+        const data = await response.json();
+        setBooks(data);
+      } catch (err) {
+        setError(err.message);
+      }
+    }, 300);
+
+    // If the user types again before 300 ms, cancel the old timer.
+    return () => clearTimeout(timerId);
+  }, [search]);
 
   return (
     <main>

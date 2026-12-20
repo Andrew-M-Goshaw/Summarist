@@ -191,7 +191,7 @@ function SelectedBook() {
             />
           </figure>
 
-          <div className="flex gap-[16px] w-[60%] md:w-full">
+          <div className="flex w-[60%] md:w-full flex-col">
             <h1 className="font-semibold text-[#032b41] mb-[8px] text-sm md:text-lg">
               The Lean Startup
             </h1>
@@ -203,9 +203,19 @@ function SelectedBook() {
             {/* Selected Book Duration */}
             <div className="flex items-center gap-[8px]">
               <div className="flex items-center w-[40px] min-w-[40px] h-[40px]">
-                <svg className="w-full h-full bg-[#000] text-[#fff] flex justify-center items-center rounded-full p-[4px] pl-[6px]">
-                  <path d="m 11.596 8.697 l -6.363 3.692 c -0.54 0.313 -1.233 -0.066 -1.233 -0.697 V 4.308 c 0 -0.63 0.692 -1.01 1.233 -0.696 l 6.363 3.692 a 0.802 0.802 0 0 1 0 1.393 Z"></path>
-                </svg>
+                <div className="p-2 bg-black rounded-full">
+                  <svg
+                    stroke="currentColor"
+                    fill="white"
+                    strokeWidth="0"
+                    viewBox="0 0 16 16"
+                    height="1em"
+                    width="1em"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"></path>
+                  </svg>
+                </div>
               </div>
 
               <div className="text-[14px] font-medium text-[#032b41]">

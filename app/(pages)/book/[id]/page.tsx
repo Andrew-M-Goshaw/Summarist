@@ -18,7 +18,6 @@ export default async function Book({ params }) {
   return (
     <PageLayout>
       <div className="mx-auto max-w-[1200px] px-6">
-        <audio src={book.audioLink} controls></audio>
         {/* container */}
         <div className="w-full py-10">
           {/* inner wrapper */}
@@ -129,6 +128,7 @@ export default async function Book({ params }) {
               <div className="flex gap-4 mb-6">
                 {/* inner book read buttons */}
 
+                <audio src={book.audioLink} controls></audio>
                 <Link
                   key={book.id}
                   href={`/player/${book.id}`}
@@ -155,6 +155,7 @@ export default async function Book({ params }) {
                     <svg
                       className="w-full h-full"
                       stroke="currentColor"
+                      fill="white"
                       strokeWidth="0"
                       viewBox="0 0 1024 1024"
                       xmlns="http://www.w3.org/2000/svg"
