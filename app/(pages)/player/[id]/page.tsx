@@ -68,69 +68,12 @@ export default async function Player({ params }) {
               </div>
             </div>
           </div>
-          <div className="flex w-1/3 max-[768px]:w-full max-[768px]:justify-center">
-            {/* audio controls */}
-            <div className="flex items-center justify-center gap-6">
-              <button className="flex items-center justify-center cursor-pointer rounded-full">
-                <svg
-                  className="w-7 h-7 text-white transition duration-200"
-                  stroke="currentColor"
-                  fill="none"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                  height="1em"
-                  width="1em"
-                  xmlns="http://www.w3.org/2000/svg"
-                  // onClick={() => skip(-10)}
-                >
-                  <path d="M 3.11111 7.55556 C 4.66955 4.26701 8.07003 2 12 2 C 17.5228 2 22 6.47715 22 12 C 22 17.5228 17.5228 22 12 22 L 12 22 C 6.47715 22 2 17.5228 2 12 M 2 4 L 2 8 L 6 8 M 9 16 L 9 9 L 7 9.53333 M 17 12 C 17 10 16 8.5 14.5 8.5 C 13 8.5 12 10 12 12 C 12 14 13 15.5 14.5 15.5 C 16 15.5 17 14 17 12 Z M 14.5 8.5 C 16.9254 8.5 17 11 17 12 C 17 13 17 15.5 14.5 15.5 C 12 15.5 12 13 12 12 C 12 11 12.059 8.5 14.5 8.5 Z"></path>
-                </svg>
-              </button>
-
-              <button className="flex items-center justify-center cursor-pointer rounded-full bg-white w-10 h-10 border-0 outline-none">
-                <svg
-                  className="w-7 h-7 stroke-white transition duration-200 ml-1 text-[#042330]"
-                  stroke="currentColor"
-                  fill="currentColor"
-                  strokeWidth="0"
-                  viewBox="0 0 512 512"
-                  height="1em"
-                  width="1em"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M 96 448 l 320 -192 L 96 64 v 384 Z"></path>
-                </svg>
-              </button>
-
-              <button className="flex items-center justify-center cursor-pointer rounded-full">
-                <svg
-                  className="w-7 h-7 text-white transition duration-200"
-                  stroke="currentColor"
-                  fill="none"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                  height="1em"
-                  width="1em"
-                  xmlns="http://www.w3.org/2000/svg"
-                  // onClick={() => skip(10)}
-                >
-                  <path d="M 20.8889 7.55556 C 19.3304 4.26701 15.93 2 12 2 C 6.47715 2 2 6.47715 2 12 C 2 17.5228 6.47715 22 12 22 L 12 22 C 17.5228 22 22 17.5228 22 12 M 22 4 L 22 8 L 18 8 M 9 16 L 9 9 L 7 9.53333 M 17 12 C 17 10 16 8.5 14.5 8.5 C 13 8.5 12 10 12 12 C 12 14 13 15.5 14.5 15.5 C 16 15.5 17 14 17 12 Z M 14.5 8.5 C 16.9254 8.5 17 11 17 12 C 17 13 17 15.5 14.5 15.5 C 12 15.5 12 13 12 12 C 12 11 12.059 8.5 14.5 8.5 Z"></path>
-                </svg>
-              </button>
-            </div>
-          </div>
+          <AudioPlayer audioUrl={book.audioLink} />
         </div>
         {/* audio controls wrapper */}
         {/* audio progress wrapper */}
         <div className="w-1/3 max-[768px]:w-full max-[768px]:flex max-[768px]:justify-center">
-          {/* audio time */}
-          <span className="text-white text-sm">00:00</span>
-          <input
-            type="range"
-            className="audio-progress h-1 w-full max-w-[300px] cursor-pointer appearance-none rounded-lg outline-none"
-          />
-
-          <span className="text-white text-sm">03:24</span>
+          {/* Audio Player at the bottom */}
           <audio>{audioUrl && <AudioPlayer src={audioUrl} />}</audio>
         </div>
       </div>

@@ -127,8 +127,6 @@ export default async function Book({ params }) {
               {/* inner book button wrapper */}
               <div className="flex gap-4 mb-6">
                 {/* inner book read buttons */}
-
-                <audio src={book.audioLink} controls></audio>
                 <Link
                   key={book.id}
                   href={`/player/${book.id}`}

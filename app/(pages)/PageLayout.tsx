@@ -1,47 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import SearchBar from "../component/SearchBar";
 
 export default function PageLayout({ children }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [search, setSearch] = useState("");
-  const [books, setBooks] = useState([]);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    const query = search.trim();
-
-    // Avoid making a request for an empty search.
-    if (!query) {
-      setBooks([]);
-      setError("");
-      return;
-    }
-
-    // Start the 300 ms timer whenever the search text changes.
-    const timerId = setTimeout(async () => {
-      try {
-        setError("");
-
-        const response = await fetch(
-          `https://us-central1-summaristt.cloudfunctions.net/getBooksByAuthorOrTitle?search=${encodeURIComponent(query)}`,
-        );
-
-        if (!response.ok) {
-          throw new Error(`Search failed (${response.status})`);
-        }
-
-        const data = await response.json();
-        setBooks(data);
-      } catch (err) {
-        setError(err.message);
-      }
-    }, 300);
-
-    // If the user types again before 300 ms, cancel the old timer.
-    return () => clearTimeout(timerId);
-  }, [search]);
 
   return (
     <main>
@@ -56,35 +20,8 @@ export default function PageLayout({ children }) {
               <figure>{/* <img src="logo" alt="" /> */}</figure>
               {/* the main search bar container class */}
               <div className="flex items-center gap-6 max-w-[340px] w-full">
-                {/* container for just the search bar */}
-                <div className="flex items-center w-full">
-                  {/* input container */}
-                  <div className="relative gap-2">
-                    {/* input class */}
-                    <input
-                      className="h-10 w-full px-4 outline-none bg-[#f1f6f4] text-[#042330] border-2 border-[#e1e7ea] rounded-lg"
-                      type="text"
-                      placeholder="Search for books"
-                    ></input>
-                    {/* search icon class */}
-                    <div className="flex items-center absolute h-full right-2 justify-end border-l-2 border-[#e1e7ea] pl-2 top-0">
-                      {/* class for actual mag icon */}
-                      <svg
-                        className="w-6 h-6 text-[#03314b]"
-                        stroke="currentColor"
-                        fill="none"
-                        strokeWidth="0"
-                        viewBox="0 0 1024 1024"
-                        xmlns="https://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M 909.6 854.5 L 649.9 594.8 C 690.2 542.7 712 479 712 412 c 0 -80.2 -31.3 -155.4 -87.9 -212.1 c -56.6 -56.7 -132 -87.9 -212.1 -87.9 s -155.5 31.3 -212.1 87.9 C 143.2 256.5 112 331.8 112 412 c 0 80.1 31.3 155.5 87.9 212.1 C 256.5 680.8 331.8 712 412 712 c 67 0 130.6 -21.8 182.7 -62 l 259.7 259.6 a 8.2 8.2 0 0 0 11.6 0 l 43.6 -43.5 a 8.2 8.2 0 0 0 0 -11.6 Z M 570.4 570.4 C 528 612.7 471.8 636 412 636 s -116 -23.3 -158.4 -65.6 C 211.3 528 188 471.8 188 412 s 23.3 -116.1 65.6 -158.4 C 296 211.3 352.2 188 412 188 s 116.1 23.2 158.4 65.6 S 636 352.2 636 412 s -23.3 116.1 -65.6 158.4 Z"
-                          fill="currentColor"
-                        ></path>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
+                <SearchBar />
+
                 {/* Hamburger Menu Class */}
                 <button
                   className="flex md:hidden items-center justify-center cursor-pointer"
