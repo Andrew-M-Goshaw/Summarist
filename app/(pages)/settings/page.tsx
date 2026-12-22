@@ -12,7 +12,7 @@ export default function Settings() {
   const [modalOpen, setModalOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const subscription = "premium";
+  const subscription = "Basic";
 
   useEffect(() => {
   const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
@@ -72,7 +72,7 @@ export default function Settings() {
 
                 {!subscription && (
                   <Link
-                    href="./sales"
+                    href="../sales"
                     className="mt-1 rounded bg-[#2bd576] px-4 py-2 text-[#032b41] hover:bg-[#23c56a]"
                   >
                     Upgrade to Premium

@@ -16,7 +16,7 @@ export default function PageLayout({ children }) {
     setIsSidebarOpen(false);
     router.replace("/login");
   }
-  
+
   return (
     <main>
       <section id="__next">
@@ -83,8 +83,7 @@ export default function PageLayout({ children }) {
               <div className="flex-1 mt-10 flex flex-col justify-between">
                 {/* the Home link wrapper inside the sidebar */}
                 <div>
-                  <button
-                  onClick={handleLogout}
+                  <Link
                     href="/for-you"
                     className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-pointer"
                   >
@@ -106,7 +105,7 @@ export default function PageLayout({ children }) {
                       </svg>
                     </div>
                     <div className="">For you</div>
-                  </button>
+                  </Link>
                   {/* the My Library link wrapper inside the sidebar */}
                   <Link
                     href="/library"
@@ -231,8 +230,9 @@ export default function PageLayout({ children }) {
                     <div className="">Help & Support</div>
                   </div>
                   {/* sidebar Logout link wrapper */}
-                  <Link
-                    href="/login"
+                  <button
+                    type="button"
+                    onClick={handleLogout}
                     className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-pointer"
                   >
                     {/* sidebar link line? */}
@@ -254,7 +254,7 @@ export default function PageLayout({ children }) {
                       </svg>
                     </div>
                     <div className="">Logout</div>
-                  </Link>
+                  </button>
                 </div>
               </div>
             </div>

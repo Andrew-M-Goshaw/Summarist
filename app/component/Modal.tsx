@@ -62,7 +62,7 @@ export default function Modal({
             Log in to Summarist
           </h2>
           <Link
-            href={`/for-you`}
+            href={redirectTo}
             className="btn guest__btn--wrapper relative flex w-full min-w-[180px] h-10 items-center justify-center rounded bg-[#3a579d] text-white text-base transition-colors duration-200"
           >
             <figure className="absolute left-[2px] flex h-9 w-9 items-center justify-center rounded bg-transparent">
