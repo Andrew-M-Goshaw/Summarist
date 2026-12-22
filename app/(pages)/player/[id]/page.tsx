@@ -30,7 +30,7 @@ export default async function Player({ params }) {
           </p>
         </div>
         {/* audio wrapper */}
-        <div className="fixed bottom-0 left-0 md:left-[200px] z-[9998] flex w-full md:w-[calc(100%_-_200px)] items-center justify-between bg-[rgb(4,35,48)] py-4 max-[768px]:h-[180px] max-[768px]:flex-col max-[768px]:px-6">
+        <div className="fixed bottom-0 left-0 md:left-[200px] z-[5] flex w-full md:w-[calc(100%_-_200px)] items-center justify-between bg-[rgb(4,35,48)] py-4 max-md:h-[180px] max-[768px]:flex-col max-[768px]:px-6">
           <audio></audio>
           {/* audio track wrapper */}
           <div className="flex gap-3 max-[768px]:w-full max-[768px]:justify-center">
@@ -60,10 +60,7 @@ export default async function Player({ params }) {
         </div>
         {/* audio controls wrapper */}
         {/* audio progress wrapper */}
-        <div className="w-1/3 max-[768px]:w-full max-[768px]:flex max-[768px]:justify-center">
-          {/* Audio Player at the bottom */}
-          <audio>{audioUrl && <AudioPlayer src={audioUrl} />}</audio>
-        </div>
+        <div className="w-1/3 max-[768px]:w-full max-[768px]:flex max-[768px]:justify-center"></div>
       </div>
       {/* // audioRef should point to the <audio> element. */}
     </PageLayout>

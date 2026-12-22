@@ -26,7 +26,7 @@ export default function Modal({ onClose }: ModalProps) {
         String(data.get("email")),
         String(data.get("password")),
       );
-      router.push("/for-you");
+      router.replace(redirectTo);
     } catch {
       alert("Invalid email or password");
     }
@@ -40,7 +40,7 @@ export default function Modal({ onClose }: ModalProps) {
       console.log("Signed in:", result.user);
 
       onClose();
-      router.push("/for-you");
+      router.replace(redirectTo);
     } catch (error) {
       console.error("Google sign-in failed:", error);
     }

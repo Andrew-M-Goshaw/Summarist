@@ -304,7 +304,10 @@ export default function Home() {
             </div>
           </div>
           <div className="flex justify-center">
-            <button className="bg-[#2bd97c] text-[#032b41] w-full h-10 rounded text-base transition-colors duration-200 flex items-center justify-center min-w-[180px] hover:bg-[#20ba68] active:translate-y-[1px] max-w-[300px]">
+            <button
+              className="bg-[#2bd97c] text-[#032b41] w-full h-10 rounded text-base transition-colors duration-200 flex items-center justify-center min-w-[180px] hover:bg-[#20ba68] active:translate-y-[1px] max-w-[300px]"
+              onClick={() => setLoginModalOpen(true)}
+            >
               Login
             </button>
           </div>
