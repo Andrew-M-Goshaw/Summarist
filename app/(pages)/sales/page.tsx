@@ -396,15 +396,6 @@ const Sales = () => {
                     </p>
                   )}
                 </div>
-                {/* collapse */}
-                <div className="relative overflow-hidden transition-[height] duration-[350ms]">
-                  <div className="min-h-[1px] pb-6 text-[rgb(57,69,71)] leading-[1.5] max-[768px]:text-[14px]">
-                    You will not be charged if you cancel your trial before its
-                    conclusion. While you will not have complete access to the
-                    entire Summarist library, you can still expand your
-                    knowledge with one curated book per day.
-                  </div>
-                </div>
               </div>
             </div>
             {/* use the same footer as the homepage */}

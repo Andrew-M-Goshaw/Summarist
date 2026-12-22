@@ -1,12 +1,14 @@
 "use client";
 
-import { FormEvent } from "react";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../firebase/init";
-// import { GoogleAuthProvider } from "firebase/auth/web-extension";
-import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import type { FormEvent } from "react";
+import {
+  GoogleAuthProvider,
+  signInAnonymously,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+} from "firebase/auth";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { auth } from "../firebase/init";
 
 type ModalProps = {
   onClose: () => void;
@@ -19,7 +21,7 @@ export default function Modal({
 }: ModalProps) {
   const router = useRouter();
 
-  async function handleLogin(e: FormEvent<HTMLFormElement>) {
+  async function handleLogin(e: FormEvent<HTMLFormElement>): Promise<void> {
     e.preventDefault();
 
     const data = new FormData(e.currentTarget);
@@ -30,25 +32,38 @@ export default function Modal({
         String(data.get("email")),
         String(data.get("password")),
       );
+
+      onClose();
       router.replace(redirectTo);
-    } catch {
+    } catch (error) {
+      console.error("Email sign-in failed:", error);
       alert("Invalid email or password");
     }
   }
 
-  const handleGoogleLogin = async () => {
-    const provider = new GoogleAuthProvider();
-
+  async function handleGuestLogin(): Promise<void> {
     try {
-      const result = await signInWithPopup(auth, provider);
-      console.log("Signed in:", result.user);
+      await signInAnonymously(auth);
+      onClose();
+      router.replace(redirectTo);
+    } catch (error) {
+      console.error("Guest sign-in failed:", error);
+      alert("Guest sign-in failed. Please try again.");
+    }
+  }
+
+  async function handleGoogleLogin(): Promise<void> {
+    try {
+      const provider = new GoogleAuthProvider();
+      await signInWithPopup(auth, provider);
 
       onClose();
       router.replace(redirectTo);
     } catch (error) {
       console.error("Google sign-in failed:", error);
+      alert("Google sign-in failed. Please try again.");
     }
-  };
+  }
 
   return (
     // auth wrapper
@@ -61,8 +76,9 @@ export default function Modal({
           <h2 className="mb-6 text-center text-xl font-bold text-[#032b41]">
             Log in to Summarist
           </h2>
-          <Link
-            href={redirectTo}
+          <button
+            type="button"
+            onClick={handleGuestLogin}
             className="btn guest__btn--wrapper relative flex w-full min-w-[180px] h-10 items-center justify-center rounded bg-[#3a579d] text-white text-base transition-colors duration-200"
           >
             <figure className="absolute left-[2px] flex h-9 w-9 items-center justify-center rounded bg-transparent">
@@ -80,7 +96,7 @@ export default function Modal({
               </svg>
             </figure>
             <div className="null">Login as a Guest</div>
-          </Link>
+          </button>
           {/* auth separator */}
           <div className="auth__separator flex items-center my-4">
             <div className="auth__separator my-4 flex items-center before:block before:h-px before:flex-1 before:bg-[#bac8ce] before:content-[''] after:block after:h-px after:flex-1 after:bg-[#bac8ce] after:content-['']">
