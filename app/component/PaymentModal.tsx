@@ -4,9 +4,13 @@ import { useState } from "react";
 
 type PaymentModalProps = {
   onClose: () => void;
+  selectedPlan: "yearly" | "monthly";
 };
 
-export default function PaymentModal({ onClose }: PaymentModalProps) {
+export default function PaymentModal({
+  onClose,
+  selectedPlan,
+}: PaymentModalProps) {
   const [submitted, setSubmitted] = useState(false);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -36,8 +40,8 @@ export default function PaymentModal({ onClose }: PaymentModalProps) {
           ✕
         </button>
 
-        <p className="text-sm font-medium text-violet-700">
-          Secure checkout demo
+        <p className="text-sm font-medium text-[rgb(43,224,128)]">
+          <b>Secure checkout demo</b>
         </p>
         <h2
           id="payment-title"
@@ -127,7 +131,7 @@ export default function PaymentModal({ onClose }: PaymentModalProps) {
 
             <button
               type="submit"
-              className="w-full rounded-lg bg-violet-700 px-4 py-3 font-semibold text-white hover:bg-violet-800 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:ring-offset-2"
+              className="w-full rounded-lg bg-[rgb(43,224,128)] px-4 py-3 font-semibold text-white hover:bg-[rgb(14,136,71)] focus:outline-none focus:ring-2 focus:ring-violet-400 focus:ring-offset-2"
             >
               Submit demo checkout
             </button>

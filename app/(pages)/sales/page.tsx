@@ -4,35 +4,16 @@ import React from "react";
 import { useState } from "react";
 import PaymentModal from "@/app/component/PaymentModal";
 
-type PaymentModalProps = {
-  onClose: () => void;
-};
-
-export default function Sales({ onClose }: PaymentModalProps) {
-  return (
-    <div>
-      {/* Your login form goes here */}
-      <button onClick={onLoginSuccess}>Log in</button>
-      <button onClick={onClose}>Close</button>
-    </div>
-  );
-}
-
-const PaymentModal = () => {
+const Sales = () => {
   const [openFaq, setOpenFaq] = useState(null);
   const [selectedPlan, setSelectedPlan] = useState("yearly");
-  const [isSubmitted, setSubmitted] = useState(false);
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
 
   //Replace these placeholders with your app's real auth and navigation logic.
   const isLoggedIn = false;
 
   const handleContinue = () => {
-    if (!isLoggedIn) {
-      setIsSubmitted(true);
-      return;
-    }
-
-    continueToCheckout(selectedPlan);
+    setIsPaymentModalOpen(true);
   };
 
   const handleLoginSuccess = () => {
@@ -239,8 +220,11 @@ const PaymentModal = () => {
                 </span>
 
                 {/* Login Modal Logic */}
-                {PaymentModal && (
-                  <PaymentModal onClose={() => PaymentModal(false)} />
+                {isPaymentModalOpen && (
+                  <PaymentModal
+                    selectedPlan={selectedPlan}
+                    onClose={() => setIsPaymentModalOpen(false)}
+                  />
                 )}
 
                 {/* disclaimer */}
