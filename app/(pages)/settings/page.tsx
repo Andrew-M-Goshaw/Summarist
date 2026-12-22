@@ -1,19 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Modal from "@/app/component/Modal";
 import PageLayout from "../PageLayout";
+import { onAuthStateChanged, type User } from "firebase/auth";
+import { auth } from "../../firebase/init";
 
 export default function Settings() {
   const [modalOpen, setModalOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const subscription = "premium";
 
-  // Replace these with values from your authentication/subscription state.
-  const user = { email: "hanna@gmail.com" };
-  const { email } = user;
+  useEffect(() => {
+    // Subscribe to Firebase auth changes; unsubscribe when this page unmounts.
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+      setUser(firebaseUser);
+      setAuthLoading(false);
+    });
 
-  const subscription = "premium" || "Basic";
+    return unsubscribe;
+  }, []);
 
   return (
     <PageLayout>
@@ -45,7 +54,12 @@ export default function Settings() {
                 Login
               </button>
 
-              {modalOpen && <Modal onClose={() => setModalOpen(false)} />}
+              {modalOpen && (
+                <Modal
+                  onClose={() => setModalOpen(false)}
+                  redirectTo="/settings"
+                />
+              )}
             </section>
           ) : (
             <section>
@@ -58,7 +72,7 @@ export default function Settings() {
 
                 {!subscription && (
                   <Link
-                    href="https://summarist.vercel.app/choose-plan"
+                    href="./sales"
                     className="mt-1 rounded bg-[#2bd576] px-4 py-2 text-[#032b41] hover:bg-[#23c56a]"
                   >
                     Upgrade to Premium

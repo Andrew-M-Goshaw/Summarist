@@ -10,9 +10,13 @@ import Link from "next/link";
 
 type ModalProps = {
   onClose: () => void;
+  redirectTo?: string;
 };
 
-export default function Modal({ onClose }: ModalProps) {
+export default function Modal({
+  onClose,
+  redirectTo = "/for-you",
+}: ModalProps) {
   const router = useRouter();
 
   async function handleLogin(e: FormEvent<HTMLFormElement>) {
