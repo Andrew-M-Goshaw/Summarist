@@ -12,17 +12,16 @@ export default function Settings() {
   const [modalOpen, setModalOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const subscription = "Basic";
 
   useEffect(() => {
-  const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
-    setUser(firebaseUser);
-    setModalOpen(firebaseUser === null);
-    setAuthLoading(false);
-  });
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+      setUser(firebaseUser);
+      setModalOpen(firebaseUser === null);
+      setAuthLoading(false);
+    });
 
-  return unsubscribe;
-}, []);
+    return unsubscribe;
+  }, []);
 
   return (
     <PageLayout>
@@ -68,16 +67,14 @@ export default function Settings() {
                   Your Subscription plan
                 </h2>
 
-                <p className="text-[#032b41]">{subscription || "Basic"}</p>
+                <p className="text-[#032b41]">"Basic"</p>
 
-                {!subscription && (
-                  <Link
-                    href="../sales"
-                    className="mt-1 rounded bg-[#2bd576] px-4 py-2 text-[#032b41] hover:bg-[#23c56a]"
-                  >
-                    Upgrade to Premium
-                  </Link>
-                )}
+                <Link
+                  href="../sales"
+                  className="mt-1 rounded bg-[#2bd576] px-4 py-2 text-[#032b41] hover:bg-[#23c56a]"
+                >
+                  Upgrade to Premium
+                </Link>
               </div>
 
               <div className="flex flex-col items-start gap-2 border-b border-[#e1e7ea] pb-6">
