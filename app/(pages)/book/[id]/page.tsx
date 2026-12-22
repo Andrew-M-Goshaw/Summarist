@@ -3,7 +3,11 @@ import PageLayout from "../../PageLayout";
 import SaveButton from "@/app/component/SaveButton";
 export const instant = false;
 
-export default async function Book({ params }) {
+type Book = {
+  params: Promise<{ id: string }>;
+};
+
+export default async function Book({ params }: Book) {
   const { id } = await params;
 
   const response = await fetch(

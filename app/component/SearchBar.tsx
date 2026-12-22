@@ -15,12 +15,19 @@ export default function BookSearch() {
   const [books, setBooks] = useState<Book[]>([]);
   const [error, setError] = useState("");
 
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+
+    if (!value.trim()) {
+      setBooks([]);
+      setError("");
+    }
+  };
+
   useEffect(() => {
     const searchTerm = search.trim();
 
     if (!searchTerm) {
-      setBooks([]);
-      setError("");
       return;
     }
 
@@ -61,8 +68,9 @@ export default function BookSearch() {
           type="search"
           placeholder="Search for books"
           value={search}
-          onChange={(event) => setSearch(event.target.value)}
+          onChange={(event) => handleSearchChange(event.target.value)}
         />
+
         <div className="absolute right-2 top-0 flex h-full items-center border-l-2 border-[#e1e7ea] pl-2">
           {/* class for actual mag icon */}
           <svg

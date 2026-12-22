@@ -5,8 +5,10 @@ import { useState } from "react";
 import PaymentModal from "@/app/component/PaymentModal";
 
 const Sales = () => {
-  const [openFaq, setOpenFaq] = useState(null);
-  const [selectedPlan, setSelectedPlan] = useState("yearly");
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [selectedPlan, setSelectedPlan] = useState<"yearly" | "monthly">(
+    "yearly",
+  );
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
 
   //Replace these placeholders with your app's real auth and navigation logic.
@@ -16,15 +18,11 @@ const Sales = () => {
     setIsPaymentModalOpen(true);
   };
 
-  const handleLoginSuccess = () => {
-    setIsLoginOpen(false);
-    continueToCheckout(selectedPlan);
-  };
-
-  const continueToCheckout = (plan) => {
-    //Send the user to checkout, or start your subscription flow.
-    // Pass `plan` so checkout knows whether yearly or monthly was selected.
-  };
+  // Not yet implemented
+  // const continueToCheckout = (plan: "yearly" | "monthly") => {
+  //   //Send the user to checkout, or start your subscription flow.
+  //   // Pass `plan` so checkout knows whether yearly or monthly was selected.
+  // };
 
   return (
     <main>

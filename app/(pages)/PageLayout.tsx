@@ -6,8 +6,13 @@ import SearchBar from "../component/SearchBar";
 import { signOut } from "firebase/auth";
 import { auth } from "@/app/firebase/init";
 import { useRouter } from "next/navigation";
+import { ReactNode } from "react";
 
-export default function PageLayout({ children }) {
+type PageLayoutProps = {
+  children: ReactNode;
+};
+
+export default function PageLayout({ children }: PageLayoutProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const router = useRouter();
 

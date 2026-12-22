@@ -67,7 +67,7 @@ export default function Settings() {
                   Your Subscription plan
                 </h2>
 
-                <p className="text-[#032b41]">"Basic"</p>
+                <p className="text-[#032b41]">Basic</p>
 
                 <Link
                   href="../sales"

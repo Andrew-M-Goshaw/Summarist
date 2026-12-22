@@ -2,7 +2,11 @@ import AudioPlayer from "@/app/component/AudioPlayer";
 import PageLayout from "../../PageLayout";
 export const instant = false;
 
-export default async function Player({ params }) {
+type Player = {
+  params: Promise<{ id: string }>;
+};
+
+export default async function Player({ params }: Player) {
   const { id } = await params;
 
   const response = await fetch(
