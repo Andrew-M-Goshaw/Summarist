@@ -3,10 +3,20 @@
 import Link from "next/link";
 import { useState } from "react";
 import SearchBar from "../component/SearchBar";
+import { signOut } from "firebase/auth";
+import { auth } from "@/app/firebase/init";
+import { useRouter } from "next/navigation";
 
 export default function PageLayout({ children }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const router = useRouter();
 
+  async function handleLogout() {
+    await signOut(auth);
+    setIsSidebarOpen(false);
+    router.replace("/login");
+  }
+  
   return (
     <main>
       <section id="__next">
@@ -73,7 +83,8 @@ export default function PageLayout({ children }) {
               <div className="flex-1 mt-10 flex flex-col justify-between">
                 {/* the Home link wrapper inside the sidebar */}
                 <div>
-                  <Link
+                  <button
+                  onClick={handleLogout}
                     href="/for-you"
                     className="flex items-center h-[56px] text-[#032b41] mb-2 cursor-pointer"
                   >
@@ -95,7 +106,7 @@ export default function PageLayout({ children }) {
                       </svg>
                     </div>
                     <div className="">For you</div>
-                  </Link>
+                  </button>
                   {/* the My Library link wrapper inside the sidebar */}
                   <Link
                     href="/library"

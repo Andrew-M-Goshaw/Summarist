@@ -15,14 +15,14 @@ export default function Settings() {
   const subscription = "premium";
 
   useEffect(() => {
-    // Subscribe to Firebase auth changes; unsubscribe when this page unmounts.
-    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
-      setUser(firebaseUser);
-      setAuthLoading(false);
-    });
+  const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+    setUser(firebaseUser);
+    setModalOpen(firebaseUser === null);
+    setAuthLoading(false);
+  });
 
-    return unsubscribe;
-  }, []);
+  return unsubscribe;
+}, []);
 
   return (
     <PageLayout>
