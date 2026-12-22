@@ -14,23 +14,11 @@ export default async function Player({ params }) {
 
   const book = await response.json();
   console.log(book);
-  // const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
-
-  // const skip = (seconds) => {
-  //   const audio = audioRef.current;
-  //   if (!audio) return;
-
-  //   // Keep playback position within the audio's duration.
-  //   audio.currentTime = Math.max(
-  //     0,
-  //     Math.min(audio.duration || 0, audio.currentTime + seconds),
-  //   );
-  // };
 
   const audioUrl = book.audioLink;
   return (
     <PageLayout>
-      <div className="relative w-full overflow-y-auto max-[768px]:h-[calc(100vh-260px)]">
+      <div className="relative w-full overflow-y-auto pb-24 max-[768px]:h-[calc(100vh-260px)]:pb-[200px]">
         {/* audio book summary */}
         <div className="text-base max-w-[800px] whitespace-pre-line p-6 mx-auto">
           <h2 className="text-[24px] max-[768px]:text-[20px] text-[#032b41] mb-8 pb-4 leading-[1.5] border-b border-[#e1e7ea]">
@@ -42,7 +30,7 @@ export default async function Player({ params }) {
           </p>
         </div>
         {/* audio wrapper */}
-        <div className="fixed bottom-0 left-0 z-[9998] flex w-full items-center justify-between mt-auto bg-[rgb(4,35,48)] max-[768px]:h-[180px] max-[768px]:flex-col max-[768px]:px-6 py-4">
+        <div className="fixed bottom-0 left-0 md:left-[200px] z-[9998] flex w-full md:w-[calc(100%_-_200px)] items-center justify-between bg-[rgb(4,35,48)] py-4 max-[768px]:h-[180px] max-[768px]:flex-col max-[768px]:px-6">
           <audio></audio>
           {/* audio track wrapper */}
           <div className="flex gap-3 max-[768px]:w-full max-[768px]:justify-center">
